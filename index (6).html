@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Closed is not the same as fixed: for complaints team leads</title>
+<style>
+  :root { --bg:#f3f5f6; --ink:#16212a; --muted:#4a5864; --line:#d3dae0; --teal:#0e5a6b; --amber:#8a4f0c; --amber-bg:#fbf1e3; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:18px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; -webkit-text-size-adjust:100%; }
+  main { max-width:720px; margin:0 auto; padding:28px 18px 64px; }
+  h1,h2 { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; line-height:1.18; margin:0 0 .6rem; }
+  h1 { font-size:2.1rem; }
+  h2 { font-size:1.3rem; margin-top:2.2rem; }
+  p { margin:0 0 1rem; max-width:62ch; }
+  a { color:var(--teal); }
+  :focus-visible { outline:3px solid #1b7f95; outline-offset:3px; }
+  .lede { font-size:1.15rem; color:var(--muted); }
+  .claim { background:#fff; border:1px solid var(--line); border-left:5px solid var(--teal); border-radius:10px; padding:16px 18px; margin:14px 0; }
+  .claim p { margin:0; }
+  .claim sup a { text-decoration:none; font-weight:700; padding:0 2px; }
+  .cta { display:flex; flex-wrap:wrap; gap:12px; margin:26px 0 8px; }
+  .btn { display:inline-block; font-weight:700; text-decoration:none; padding:13px 20px; border-radius:8px; min-height:44px; border:1px solid var(--teal); background:var(--teal); color:#fff; }
+  .btn.alt { background:#fff; color:var(--teal); }
+  .notice { background:var(--amber-bg); border-left:4px solid var(--amber); padding:10px 14px; border-radius:6px; font-size:.95rem; }
+  .notes { font-size:.9rem; color:var(--muted); padding-left:1.2rem; overflow-wrap:anywhere; }
+  .notes li { margin-bottom:.5rem; }
+  footer { margin-top:2.4rem; font-size:.88rem; color:var(--muted); border-top:1px solid var(--line); padding-top:14px; overflow-wrap:anywhere; }
+  @media (max-width:520px) { h1 { font-size:1.65rem; } body { font-size:17px; } }
+</style>
+</head>
+<body>
+<main>
+
+<h1>A complaint can be closed and still not be fixed</h1>
+<p class="lede">For complaints team leads at payments firms. Here is what a large public set of complaints shows about how closed complaints actually end.</p>
+
+<p class="notice">The firm behind this page is a typical, unnamed payments firm, and it is fictitious. The numbers below are real: they come from public US complaints data, not from that firm.</p>
+
+<h2>What the data shows</h2>
+
+<div class="claim"><p>Of 138,911 closed complaints about credit cards, bank accounts and money transfers, <strong>79.2% ended with an explanation and nothing else</strong>.<sup><a href="#n1" aria-label="Source 1">1</a></sup></p></div>
+
+<div class="claim"><p>The same set of complaints looks almost perfect on timeliness: <strong>98.8% were recorded as answered on time</strong>.<sup><a href="#n2" aria-label="Source 2">2</a></sup></p></div>
+
+<div class="claim"><p>Among 86 companies with at least 100 closed complaints, the share ending with an explanation only runs from <strong>38.7% to 100%</strong>.<sup><a href="#n3" aria-label="Source 3">3</a></sup></p></div>
+
+<h2>What we propose</h2>
+<p>Stop reporting &ldquo;answered on time&rdquo; as the headline measure. Report the share of closed complaints that end in relief, and review the closures that end with an explanation only.</p>
+
+<div class="cta">
+  <a class="btn" href="app.html">See the decision view</a>
+  <a class="btn alt" href="mailto:hello@typicalfirm.example?subject=Complaints%20decision%20view">Email us your questions</a>
+</div>
+<p class="small" style="font-size:.9rem;color:var(--muted)">The decision view shows the figures, how to rebuild them, and a demonstration of a way for customers to raise a concern.</p>
+
+<h2>Sources</h2>
+<ol class="notes">
+  <li id="n1">US Consumer Financial Protection Bureau, Consumer Complaint Database, narratives archive, seven monthly exports for 1 January to 31 August 2026. Filters: <code>Product</code> is Credit card, Checking or savings account, or Money transfer, virtual currency, or money service; three credit bureaus removed by <code>Company</code>; <code>Company response to consumer</code> is Closed with explanation, Closed with monetary relief or Closed with non-monetary relief (138,911 complaints). Share that are Closed with explanation: 79.2%. Computed by <code>analysis.py</code> into <code>summary.json</code>.</li>
+  <li id="n2">Same files and first two filters (147,377 complaints). Share with <code>Timely response?</code> equal to Yes: 98.8%. See <code>summary.json</code>, headline.</li>
+  <li id="n3">Same files and filters as note 1, grouped by <code>Company</code>; companies with 100 or more closed complaints (86). Lowest 38.7%, highest 100%. Companies are not named here. See <code>summary.json</code>, company_spread.</li>
+</ol>
+
+<footer>
+  <p>Limits: this data records complaints made to a regulator, not every customer, and it has no field for reopened complaints. An explanation-only closure is not always a poor outcome. The decision rests with a person. Open the <a href="app.html">decision view</a> for the full working.</p>
+</footer>
+
+</main>
+</body>
+</html>
