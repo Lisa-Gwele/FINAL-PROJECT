@@ -20,3 +20,40 @@
 
 ## Check 3: January to February total (Excel vs script)
 - Script: 37,636. Excel: 37,637. Difference of one, cause not yet found.
+## Check 5: May three-product count (Excel vs script)
+- Date: 6 December 2026
+- File: CCDB_Export_18_May_2026.csv (downloaded again after the first copy was damaged)
+- Filter: Product in (Credit card; Checking or savings account; Money transfer, virtual currency, or money service)
+- Script result: 18,331 of 619,940 rows
+- My Excel result: 18,331
+- Match: yes
+
+## Check 6: June three-product count (Excel vs script)
+- Date: 6 December 2026
+- File: CCDB_Export_19_June_2026.csv (downloaded again after the first copy was damaged)
+- Filter: same three Product values
+- Script result: 18,161 of 620,794 rows
+- My Excel result: 18,161
+- Match: yes
+
+## Check 7: July three-product count (Excel vs script)
+- Date: 6 December 2026
+- File: CCDB_Export_20_July_2026.csv (downloaded again after the first copy was damaged)
+- Filter: same three Product values
+- Script result: 19,464 of 672,036 rows
+- My Excel result: 19,464
+- Match: yes
+
+## Check 8: August three-product count (Excel vs script)
+- Date: 6 December 2026
+- File: CCDB_Export_21_August_2026.csv
+- Filter: same three Product values
+- Script result: 18,641 of 667,140 rows
+- My Excel result: 18,641
+- Match: yes
+
+## Merge check
+- Seven files stacked: January to February, March, April, May, June, July, August 2026.
+- Sum of the files' row counts: 4,851,531. Rows in the merged table: 4,851,531.
+- Headers identical across all files. No duplicate Complaint IDs within or across files.
+- Three-product slice across all files: 151,136 rows.
