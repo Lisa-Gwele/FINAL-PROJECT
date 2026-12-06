@@ -59,3 +59,17 @@
 - Three-product slice across all files: 151,136 rows.
 
 Preparation: three-product slice, 151,136 rows. Excluded Company = TRANSUNION INTERMEDIATE HOLDINGS, INC. (1,332), Experian Information Solutions Inc. (1,315), EQUIFAX, INC. (1,112). Rows after: 147,377. Reason: credit bureaus are not payments firms. Sensitivity: explanation-only share of closed complaints is 78.9% with them and 79.2% without.
+
+## Check 9: March closed complaints, bureaus excluded (Excel vs page)
+- Date: 6 December 2026
+- File: CCDB_Export_16_March_2026.csv
+- Filters: Product in (Credit card; Checking or savings account; Money transfer, virtual currency, or money service); Company response to consumer in (Closed with explanation; Closed with monetary relief; Closed with non-monetary relief); then Company containing experian, equifax or transunion counted separately and subtracted.
+- Excel working:
+  - Closed complaints in the three products: 19,507
+  - Bureaus counted separately: Experian 134, Equifax 100, TransUnion 138 (total 372)
+  - Closed complaints, bureaus excluded: 19,507 - 372 = 19,135
+  - Closed with explanation, three products: 15,515; bureaus among them: 132 + 64 + 81 = 277
+  - Closed with explanation, bureaus excluded: 15,515 - 277 = 15,238
+  - Share ending in explanation only: 15,238 / 19,135 = 79.6%
+- Page (app.html, month table, March 2026): 19,135 closed, 79.6% explanation only
+- Match: yes
