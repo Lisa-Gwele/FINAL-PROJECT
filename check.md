@@ -57,3 +57,5 @@
 - Sum of the files' row counts: 4,851,531. Rows in the merged table: 4,851,531.
 - Headers identical across all files. No duplicate Complaint IDs within or across files.
 - Three-product slice across all files: 151,136 rows.
+
+Preparation: three-product slice, 151,136 rows. Excluded Company = TRANSUNION INTERMEDIATE HOLDINGS, INC. (1,332), Experian Information Solutions Inc. (1,315), EQUIFAX, INC. (1,112). Rows after: 147,377. Reason: credit bureaus are not payments firms. Sensitivity: explanation-only share of closed complaints is 78.9% with them and 79.2% without.
