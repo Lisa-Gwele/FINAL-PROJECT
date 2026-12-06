@@ -7,4 +7,4 @@ my hunch did not stand, it is mot supported as the data has no reopenings and no
 
 Because we have established that 4 in 5 closed complaints end with an explanation and nothing else, and about 14% end with money back, additionally, the timeliness look almost perfect so the story is: the timeliness metric says "fine" and the outcome mix says most people get no remedy.
 
-The decision is therefore, As the Head of Customer operations, I propose that we stop reporting "complaints answered on time" as our headline measure and report the share of closed complaints that end in relief, with explanations only closures reviewed, because the timeline is near-perfect while 79% of closures give the customer no remedy.
+The decision is therefore, As Head of Customer Operations, I propose we stop using "answered on time" as our headline complaints measure and report the share of closed complaints that end in relief, and that we review explanation-only closures, because timeliness is near-perfect while about 79% of closed complaints end with an explanation only.
