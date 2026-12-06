@@ -2,3 +2,9 @@ Funny thing is just today I understand what the lecture always meant by "commit 
 I had a great chat with Claude, and I shared the work we've done in CA1 and CA2 and now what is required by this project. And i was able to find data sets that was the best candidate for this project, suggestion was CFPB Consumer Complaints DataBase.
 Before it could open it it told me to first commit my Hunch.
 My struggle was how do i develop the hunch if i don,t know what the is about. so i opened the data set and saw it was customer complaints, if they were resolved timely or not, the financial product, and i remembered what we.ve worked from the begining of our classes, so that where and how i got my hunch.
+
+my hunch did not stand, it is mot supported as the data has no reopenings and no II field, so it was not tested directly. Now my decision sentence will have to definitely follow the data and not just the hunch.
+
+Because we have established that 4 in 5 closed complaints end with an explanation and nothing else, and about 14% end with money back, additionally, the timeliness look almost perfect so the story is: the timeliness metric says "fine" and the outcome mix says most people get no remedy.
+
+The decision is therefore, As the Head of Customer operations, I propose that we stop reporting "complaints answered on time" as our headline measure and report the share of closed complaints that end in relief, with explanations only closures reviewed, because the timeline is near-perfect while 79% of closures give the customer no remedy.
