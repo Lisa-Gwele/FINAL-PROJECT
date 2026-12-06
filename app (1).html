@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complaints decision view: a typical payments firm</title>
+<style>
+  :root {
+    --bg: #f3f5f6;
+    --panel: #ffffff;
+    --ink: #16212a;
+    --muted: #4a5864;
+    --line: #d3dae0;
+    --teal: #0e5a6b;
+    --teal-soft: #6fb0bd;
+    --grey-dot: #8d9aa4;
+    --amber: #8a4f0c;
+    --amber-bg: #fbf1e3;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 20px 16px 64px; }
+  h1, h2, h3 { font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif; line-height: 1.2; margin: 0 0 .5rem; }
+  h1 { font-size: 1.75rem; }
+  h2 { font-size: 1.35rem; margin-top: 2.2rem; }
+  h3 { font-size: 1.05rem; }
+  p { margin: 0 0 .85rem; max-width: 68ch; }
+  a { color: var(--teal); }
+  :focus-visible { outline: 3px solid #1b7f95; outline-offset: 2px; }
+  .notice { background: var(--amber-bg); border-left: 4px solid var(--amber); padding: 10px 14px; border-radius: 6px; font-size: .95rem; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin: 14px 0; }
+  .decision { border-left: 5px solid var(--teal); }
+  .small { font-size: .9rem; color: var(--muted); overflow-wrap: anywhere; }
+  .src { overflow-wrap: anywhere; }
+  .src { font-size: .88rem; color: var(--muted); border-top: 1px dashed var(--line); margin-top: 12px; padding-top: 10px; }
+  .src code { background: #eef2f4; padding: 1px 5px; border-radius: 4px; font-size: .85em; word-break: break-word; }
+
+  /* hidden figure */
+  .bigline { font-family: "Iowan Old Style", Georgia, serif; font-size: 1.5rem; line-height: 1.3; }
+  .dots { display: grid; grid-template-columns: repeat(20, 1fr); gap: 4px; margin: 14px 0 8px; max-width: 520px; }
+  .dots i { display: block; aspect-ratio: 1; border-radius: 50%; background: var(--grey-dot); }
+  .dots i.m { background: var(--teal); }
+  .dots i.n { background: var(--teal-soft); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .92rem; }
+  .legend span::before { content: ""; display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; background: var(--grey-dot); }
+  .legend .m::before { background: var(--teal); }
+  .legend .n::before { background: var(--teal-soft); }
+
+  /* compare */
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .compare div { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; }
+  .num { font-family: "Iowan Old Style", Georgia, serif; font-size: 2rem; line-height: 1.1; display: block; }
+  @media (max-width: 520px) { .compare { grid-template-columns: 1fr; } h1 { font-size: 1.5rem; } .bigline { font-size: 1.3rem; } }
+
+  /* tables and bars */
+  .tablewrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; background: #f7f9fa; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .bar { background: #e5eaee; border-radius: 4px; height: 12px; min-width: 90px; }
+  .bar b { display: block; height: 100%; background: var(--grey-dot); border-radius: 4px; }
+
+  /* form */
+  label { display: block; font-weight: 600; margin: 12px 0 4px; }
+  select, textarea, input[type=text] { width: 100%; font: inherit; padding: 10px; border: 1px solid #9aa7b1; border-radius: 6px; background: #fff; color: var(--ink); }
+  textarea { min-height: 110px; resize: vertical; }
+  button { font: inherit; font-weight: 600; padding: 12px 18px; border-radius: 8px; border: 1px solid var(--teal); background: var(--teal); color: #fff; cursor: pointer; min-height: 44px; }
+  button.quiet { background: #fff; color: var(--teal); }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .concern { border: 1px solid var(--line); border-radius: 8px; padding: 12px; margin: 10px 0; background: #fcfdfd; }
+  .status { display: inline-block; font-size: .85rem; font-weight: 600; padding: 2px 8px; border-radius: 99px; background: #e2eff2; color: #0b4857; }
+  #formMsg { min-height: 1.4em; color: #0b4857; font-weight: 600; }
+  .err { color: #9b1c1c; font-weight: 600; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>How do closed complaints end?</h1>
+  <p class="small">A decision view for the Head of Customer Operations at a <strong>typical, unnamed mid-sized payments firm</strong> (a fictitious firm). The figures come from real public complaints data, not from that firm.</p>
+  <p class="notice" id="honesty">The complaint figures are real (US CFPB Consumer Complaint Database). The firm is imagined. The concern form further down is a demonstration: it keeps what you type only in this browser and sends nothing anywhere.</p>
+</header>
+
+<section class="panel decision" aria-labelledby="decTitle">
+  <h2 id="decTitle" style="margin-top:0">The decision</h2>
+  <p>As Head of Customer Operations, I propose we stop using &ldquo;answered on time&rdquo; as our headline complaints measure and report the <strong>share of closed complaints that end in relief</strong> instead. I also propose that someone reviews the closures that end with an explanation only.</p>
+  <p class="small">A person makes the final decision. This page only shows what the data says.</p>
+</section>
+
+<div id="loadError" class="notice err" role="alert" hidden></div>
+
+<section aria-labelledby="hidTitle" id="hiddenSection" hidden>
+  <h2 id="hidTitle">The figure the current measure hides</h2>
+  <div class="panel">
+    <p class="bigline" id="bigline"></p>
+    <div class="dots" id="dots" role="img" aria-label=""></div>
+    <div class="legend" id="legend"></div>
+    <div class="src" id="hiddenSrc"></div>
+  </div>
+
+  <h2>What the current measure shows, and what it leaves out</h2>
+  <div class="compare">
+    <div><span class="num" id="timelyNum"></span>of complaints have <em>Timely response? = Yes</em>. This is what &ldquo;answered on time&rdquo; reports.</div>
+    <div><span class="num" id="reliefNum"></span>of closed complaints end in any relief. This is what the new headline would report.</div>
+  </div>
+  <p class="small" style="margin-top:10px">An explanation-only closure is not always a poor outcome: some complaints may deserve no more. The data cannot say which.</p>
+
+  <h2>By product</h2>
+  <div class="panel tablewrap"><table id="prodTable"></table>
+    <div class="src" id="prodSrc"></div></div>
+
+  <h2>Month by month</h2>
+  <div class="panel tablewrap"><table id="monthTable"></table>
+    <div class="src" id="monthSrc"></div></div>
+  <p class="small">The share barely moves from January to August. The latest months also have complaints that are still open, so the share is taken only from complaints already closed.</p>
+
+  <h2>Do companies close complaints the same way?</h2>
+  <div class="panel tablewrap"><table id="spreadTable"></table>
+    <div class="src" id="spreadSrc"></div></div>
+
+  <h2>Do flagged groups fare differently?</h2>
+  <div class="panel tablewrap"><table id="tagTable"></table>
+    <div class="src" id="tagSrc"></div></div>
+</section>
+
+<section aria-labelledby="voiceTitle">
+  <h2 id="voiceTitle">Raise a concern about how your complaint was closed</h2>
+  <p>This is for the person with the least say in the process: the customer who complained. You write what happened and you can see it again here, with its date and status.</p>
+  <p class="small"><strong>Who sees it (my design choice).</strong> You see your own concerns, in full. A reviewer on the complaints team sees only a count of concerns by type, never your words or any name. I chose this so you can check what happened to your concern, while the team still sees the pattern and cannot identify you. <strong>This is a demonstration:</strong> concerns are stored in this browser only, and no real team will receive them.</p>
+
+  <form id="concernForm" class="panel" novalidate>
+    <label for="ctype">What went wrong?</label>
+    <select id="ctype" required>
+      <option value="">Choose one</option>
+      <option>My complaint was closed but my problem was not fixed</option>
+      <option>I was not told why a decision was made</option>
+      <option>I could not get my money or my account back</option>
+      <option>I could not reach a person</option>
+      <option>Something else</option>
+    </select>
+    <label for="ctext">What happened? (up to 500 characters)</label>
+    <textarea id="ctext" maxlength="500" required></textarea>
+    <p class="small">Do not type account numbers, your full name or other personal details.</p>
+    <label for="cref">Complaint reference (optional)</label>
+    <input type="text" id="cref" maxlength="40" autocomplete="off">
+    <div class="row"><button type="submit">Send my concern</button></div>
+    <p id="formMsg" aria-live="polite"></p>
+  </form>
+
+  <h3>Your concerns</h3>
+  <div id="myConcerns" aria-live="polite"></div>
+  <div class="row"><button type="button" class="quiet" id="clearBtn">Delete my concerns from this browser</button></div>
+
+  <h3 style="margin-top:1.6rem">What a reviewer would see (demonstration)</h3>
+  <div class="panel">
+    <div id="reviewerView"></div>
+    <div class="row"><button type="button" class="quiet" id="reviewBtn">Mark all as in review (demo)</button></div>
+    <p class="small">Counts under three are hidden so nobody can be picked out. The &ldquo;in review&rdquo; status here is simulated by this button, because there is no real team behind this page.</p>
+  </div>
+</section>
+
+<section aria-labelledby="limTitle">
+  <h2 id="limTitle">What this page cannot tell you</h2>
+  <ul>
+    <li>The data has no field for reopened complaints and none for whether a company uses AI. Reopening cannot be measured here.</li>
+    <li>Explanation only is not proof that a complaint went unresolved.</li>
+    <li>The data is US complaints made to a regulator, January to August 2026. It is not this firm&rsquo;s own record, and it covers only people who chose to complain.</li>
+    <li>Credit bureaus are removed (they are not payments firms). The headline barely changes either way.</li>
+    <li>Companies are never named on this page, and any group under three is hidden.</li>
+  </ul>
+  <p class="small" id="metaFoot"></p>
+</section>
+
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var fmt = function (n) { return Number(n).toLocaleString("en-IE"); };
+  var pct = function (n) { return Number(n).toFixed(1) + "%"; };
+  var MIN = 3;
+  function el(id) { return document.getElementById(id); }
+  function monthLabel(ym) {
+    var p = ym.split("-"); var d = new Date(Date.UTC(+p[0], +p[1] - 1, 1));
+    return d.toLocaleDateString("en-IE", { month: "short", year: "numeric", timeZone: "UTC" });
+  }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+  /* ---------- data ---------- */
+  fetch("summary.json", { cache: "no-store" })
+    .then(function (r) { if (!r.ok) throw new Error("status " + r.status); return r.json(); })
+    .then(render)
+    .catch(function (e) {
+      var b = el("loadError");
+      b.hidden = false;
+      b.textContent = "The figures could not load (" + e.message + "). summary.json must sit in the same folder as this page. Opening the file straight from your computer blocks it: use the live link or a local web server.";
+    });
+
+  function table(id, head, rows) {
+    var h = "<thead><tr>" + head.map(function (c) { return '<th scope="col"' + (c.n ? ' class="n"' : "") + ">" + c.t + "</th>"; }).join("") + "</tr></thead>";
+    var b = "<tbody>" + rows.map(function (r) { return "<tr>" + r.map(function (c, i) { return (head[i].n ? '<td class="n">' : "<td>") + c + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody>";
+    el(id).innerHTML = h + b;
+  }
+
+  function render(d) {
+    var m = d.meta, h = d.headline;
+    el("hiddenSection").hidden = false;
+
+    /* hidden figure: 100 dots by largest remainder */
+    var parts = [
+      { k: "e", v: h.explanation_only_pct },
+      { k: "m", v: h.monetary_relief_pct },
+      { k: "n", v: h.non_monetary_relief_pct }
+    ];
+    parts.forEach(function (p) { p.n = Math.floor(p.v); p.r = p.v - p.n; });
+    var left = 100 - parts.reduce(function (a, p) { return a + p.n; }, 0);
+    parts.slice().sort(function (a, b) { return b.r - a.r; }).forEach(function (p, i) { if (i < left) p.n++; });
+    var cnt = {}; parts.forEach(function (p) { cnt[p.k] = p.n; });
+    el("bigline").textContent = "Of every 100 closed complaints, " + cnt.e + " end with an explanation and nothing else.";
+    var dots = "", i;
+    for (i = 0; i < cnt.e; i++) dots += "<i></i>";
+    for (i = 0; i < cnt.m; i++) dots += '<i class="m"></i>';
+    for (i = 0; i < cnt.n; i++) dots += '<i class="n"></i>';
+    var box = el("dots"); box.innerHTML = dots;
+    box.setAttribute("aria-label", "100 dots: " + cnt.e + " explanation only, " + cnt.m + " money back, " + cnt.n + " other relief");
+    el("legend").innerHTML = '<span>Explanation only: ' + pct(h.explanation_only_pct) + '</span><span class="m">Money back: ' + pct(h.monetary_relief_pct) + '</span><span class="n">Other relief: ' + pct(h.non_monetary_relief_pct) + '</span>';
+    el("hiddenSrc").innerHTML =
+      "<strong>How to rebuild this figure.</strong> Files: the seven monthly exports named in the footer (CFPB Consumer Complaint Database, narratives archive), " + esc(m.period) + ". " +
+      "Filter 1: <code>Product</code> is one of " + m.filter_three_products.map(function (p) { return "<code>" + esc(p) + "</code>"; }).join(", ") + " (" + fmt(m.rows_all_files) + " rows become " + fmt(m.rows_three_products) + "). " +
+      "Filter 2: remove the three credit bureaus by <code>Company</code> (" + fmt(m.bureau_rows_removed) + " rows removed, " + fmt(m.rows_after_bureaus_removed) + " left). " +
+      "Filter 3: keep <code>Company response to consumer</code> equal to Closed with explanation, Closed with monetary relief or Closed with non-monetary relief (" + fmt(m.closed_rows) + " closed complaints). " +
+      "Figure: share of those that are Closed with explanation = " + pct(h.explanation_only_pct) + ".";
+
+    el("timelyNum").textContent = pct(h.timely_yes_pct_of_slice_rows);
+    el("reliefNum").textContent = pct(h.any_relief_pct);
+
+    /* product */
+    table("prodTable",
+      [{ t: "Product" }, { t: "Closed", n: 1 }, { t: "Explanation only", n: 1 }, { t: "Any relief", n: 1 }],
+      d.by_product.map(function (r) { return [esc(r.group), fmt(r.closed), pct(r.explanation_only_pct), pct(r.any_relief_pct)]; }));
+    el("prodSrc").innerHTML = "Same files and filters as above, grouped by <code>Product</code>. Groups under " + MIN + " are hidden.";
+
+    /* month */
+    table("monthTable",
+      [{ t: "Month" }, { t: "Closed", n: 1 }, { t: "Still open", n: 1 }, { t: "Explanation only" }],
+      d.by_month.map(function (r) {
+        return [monthLabel(r.group), fmt(r.closed), fmt(r.in_progress),
+          '<div class="bar" role="img" aria-label="' + pct(r.explanation_only_pct) + '"><b style="width:' + r.explanation_only_pct + '%"></b></div>' + pct(r.explanation_only_pct)];
+      }));
+    el("monthSrc").innerHTML = "Same filters, grouped by month of <code>Date received</code>. &ldquo;Still open&rdquo; counts <code>Company response to consumer</code> = In progress. Bars run from 0 to 100%.";
+
+    /* company spread */
+    var s = d.company_spread;
+    table("spreadTable",
+      [{ t: "Share of closed complaints ending in explanation only" }, { t: "Companies", n: 1 }],
+      s.buckets.map(function (b) { return [esc(b.range), fmt(b.companies)]; }));
+    el("spreadSrc").innerHTML = "Companies with 100 or more closed complaints (" + fmt(s.companies_100_plus) + " of " + fmt(s.companies_with_closed) + "), grouped by <code>Company</code>. The share runs from " + pct(s.min_pct) + " to " + pct(s.max_pct) + ", with a median of " + pct(s.median_pct) + ". " + fmt(s.hidden_fewer_than_3) + " companies with fewer than " + MIN + " closed complaints are hidden. Companies are not named: the firm in this project is typical.";
+
+    /* tags */
+    table("tagTable",
+      [{ t: "Group" }, { t: "Closed", n: 1 }, { t: "Explanation only", n: 1 }],
+      d.by_tag.map(function (r) { return [esc(r.group), fmt(r.closed), pct(r.explanation_only_pct)]; }));
+    el("tagSrc").innerHTML = "Same filters, using the <code>Tags</code> column. A complaint can carry both tags, so groups overlap. The differences are small.";
+
+    el("metaFoot").textContent = "Source: " + m.source + ", " + m.period + ". Files: " + m.files.map(function (f) { return f.file; }).join("; ") + ". Summary computed once by analysis.py; this page reads summary.json only.";
+  }
+
+  /* ---------- concern route (simulated, browser only) ---------- */
+  var KEY = "concerns_v1", store = [], canStore = true;
+  function load() {
+    try { var raw = localStorage.getItem(KEY); store = raw ? JSON.parse(raw) : []; if (!Array.isArray(store)) store = []; }
+    catch (e) { canStore = false; store = []; }
+  }
+  function save() { if (!canStore) return; try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { canStore = false; } }
+
+  function showMine() {
+    var box = el("myConcerns");
+    if (!store.length) { box.innerHTML = '<p class="small">Nothing yet. Anything you send appears here with its date and status.</p>'; return; }
+    box.innerHTML = store.slice().reverse().map(function (c) {
+      var when = new Date(c.when).toLocaleString("en-IE", { dateStyle: "medium", timeStyle: "short" });
+      return '<div class="concern"><p><strong>' + esc(c.type) + '</strong></p><p>' + esc(c.text) + '</p>' +
+        '<p class="small">Sent ' + esc(when) + (c.ref ? " &middot; Your reference: " + esc(c.ref) : "") + ' &middot; Concern ' + esc(c.id) +
+        '</p><span class="status">' + esc(c.status) + '</span></div>';
+    }).join("");
+  }
+
+  function showReviewer() {
+    var box = el("reviewerView");
+    if (!store.length) { box.innerHTML = '<p class="small">No concerns yet, so there is nothing to count.</p>'; return; }
+    var counts = {};
+    store.forEach(function (c) { counts[c.type] = (counts[c.type] || 0) + 1; });
+    var rows = Object.keys(counts).map(function (t) {
+      return "<tr><td>" + esc(t) + "</td><td class=\"n\">" + (counts[t] < MIN ? "fewer than " + MIN : counts[t]) + "</td></tr>";
+    }).join("");
+    box.innerHTML = '<div class="tablewrap"><table><thead><tr><th scope="col">Type of concern</th><th scope="col" class="n">Count</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '<p class="small">The reviewer never sees the text, the reference or any name.</p>';
+  }
+
+  function refresh() { showMine(); showReviewer(); }
+
+  el("concernForm").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var t = el("ctype").value, x = el("ctext").value.trim(), msg = el("formMsg");
+    msg.className = "";
+    if (!t) { msg.className = "err"; msg.textContent = "Choose what went wrong before you send."; el("ctype").focus(); return; }
+    if (x.length < 10) { msg.className = "err"; msg.textContent = "Write a little more about what happened (at least 10 characters)."; el("ctext").focus(); return; }
+    var c = { id: "C" + String(Date.now()).slice(-6), type: t, text: x, ref: el("cref").value.trim(), when: new Date().toISOString(), status: "Received" };
+    store.push(c); save();
+    el("ctext").value = ""; el("cref").value = ""; el("ctype").value = "";
+    msg.textContent = canStore ? "Sent. Your concern " + c.id + " is listed below with today's date." : "Sent, but this browser would not save it, so it will disappear when you close the page.";
+    refresh();
+  });
+
+  el("clearBtn").addEventListener("click", function () {
+    store = []; save(); el("formMsg").textContent = "Your concerns were deleted from this browser."; refresh();
+  });
+
+  el("reviewBtn").addEventListener("click", function () {
+    store.forEach(function (c) { if (c.status === "Received") c.status = "In review (demonstration)"; });
+    save(); refresh();
+  });
+
+  load(); refresh();
+})();
+</script>
+</body>
+</html>
