@@ -35,7 +35,7 @@ Labels: observed (in the data), inferred (my conclusion).
 - File and filter: slice, grouped by month of Date received; closed complaints only.
 - Check: script only.
 - Label: observed
-- What it changes: my hunch about changing rates is not supported on this proxy; the problem is steady, not worsening.
+- What it changes: The explanation-only share is flat across eight months, so this measure did not move. It says nothing about reopenings, which my data cannot show. My hunch's verdict is Can't tell.
 
 ## 5. Companies differ widely in how they close complaints
 - Question: Do companies close complaints the same way?
