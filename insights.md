@@ -57,5 +57,6 @@ Labels: observed (in the data), inferred (my conclusion).
 - Older American (77.3%) and Servicemember (78.5%) closed complaints end in explanation only at about the same rate as untagged (79.4%). The tags are a flag, not evidence of better or worse treatment.
 
 ## What the data cannot tell me
-- No field for reopened complaints and none for AI use, so my hunch is tested only through a proxy.
-- Explanation-only is not proof a complaint went unresolved.
+- No field for reopened complaints, repeat contact or AI use, so my hunch cannot be tested with this data.
+- A closure coded explanation only is not proof that a problem went unresolved, and a closure with relief is not proof that it was solved. The codes record how the company closed the case, not what happened afterwards.
+- Each complaint stands alone, with no link to later contact from the same person.
