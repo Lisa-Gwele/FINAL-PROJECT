@@ -19,3 +19,7 @@ For privacy concerns of the complainants, the app will not require the login, so
 One of my struggles was to understand if this is what companies do in real life, do the actually analyze data from other companies to identify risks and improve their own product or operations.
 
 I also needed to understand my responsibility as a leader, needed to establish how evidence from other companies could support a decision about my hypothetical company without pretending to have access to its internal data. i believe this resulted from the approach from CA1 and CA2 where we had the data packages and all we did was just to analyze it.
+
+Taking into consideration the feedback, as a way to avoid assuming that a complaint was closed without a customer's problem being resolved, I have changed the Headline to "How do closed complaints end?"
+also revised the opening paragraph to reflect clearly that the project examines how complaints are recorded as ending, rather than claiming to know the customer's altimate outcome.
+
