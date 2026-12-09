@@ -22,7 +22,6 @@ PRODUCTS = [
 ]
 
 BUREAUS = "EXPERIAN|EQUIFAX|TRANSUNION"
-
 R = "Company response to consumer"
 
 CLOSED = [
@@ -31,7 +30,7 @@ CLOSED = [
     "Closed with non-monetary relief"
 ]
 
-MIN_GROUP = 3  # Do not publish group figures for fewer than three records.
+MIN_GROUP = 3  # Privacy: no figure about fewer than three
 
 COLS = [
     "Complaint ID",
@@ -43,14 +42,10 @@ COLS = [
     "Tags"
 ]
 
-
-# --------------------------------------------------
-# 1. Load and validate the source files
-# --------------------------------------------------
-
+# Validate that the expected files and columns exist.
 if not FILES:
     raise FileNotFoundError(
-        f"No files matching 'CCDB_Export_*.csv' were found in: {FOLDER}"
+        f"No CSV files matching CCDB_Export_*.csv found in: {FOLDER}"
     )
 
 per_file = []
@@ -59,6 +54,7 @@ ref = None
 
 for f in FILES:
     df = pd.read_csv(f, low_memory=False)
+    cols = list(df.columns)
 
     missing = [col for col in COLS if col not in df.columns]
     if missing:
@@ -66,57 +62,43 @@ for f in FILES:
             f"{os.path.basename(f)} is missing required columns: {missing}"
         )
 
-    cols = list(df.columns)
-
     if ref is None:
         ref = cols
-
-    dates = pd.to_datetime(df["Date received"], errors="coerce")
 
     per_file.append({
         "file": os.path.basename(f),
         "rows": len(df),
         "three_product_rows": int(df["Product"].isin(PRODUCTS).sum()),
         "headers_match": cols == ref,
-        "first_date": str(dates.min().date()) if dates.notna().any() else None,
-        "last_date": str(dates.max().date()) if dates.notna().any() else None
+        "first_date": str(
+            pd.to_datetime(df["Date received"], errors="coerce").min().date()
+        ),
+        "last_date": str(
+            pd.to_datetime(df["Date received"], errors="coerce").max().date()
+        )
     })
 
-    frames.append(df[COLS].copy())
+    frames.append(df[COLS])
 
 m = pd.concat(frames, ignore_index=True)
 
 assert len(m) == sum(p["rows"] for p in per_file), (
-    "Combined row count does not match the sum of file row counts."
+    "Combined row count does not match the individual file totals."
 )
 
 assert not m["Complaint ID"].duplicated().any(), (
-    "Duplicate Complaint IDs found. Investigate before continuing."
+    "Duplicate Complaint IDs found. Check the source files before proceeding."
 )
-
-
-# --------------------------------------------------
-# 2. Create the selected complaint population
-# --------------------------------------------------
 
 n_all = len(m)
 
 s = m[m["Product"].isin(PRODUCTS)].copy()
 
-bur = s["Company"].str.contains(
-    BUREAUS,
-    case=False,
-    na=False
-)
-
+bur = s["Company"].str.contains(BUREAUS, case=False, na=False)
 x = s[~bur].copy()
 
 c = x[x[R].isin(CLOSED)].copy()
 
-
-# --------------------------------------------------
-# 3. Helper functions
-# --------------------------------------------------
 
 def pct(a, b):
     """Return a percentage rounded to one decimal place."""
@@ -124,19 +106,15 @@ def pct(a, b):
 
 
 def share(d, value):
-    """Percentage of records with the specified company response."""
+    """Share of records whose company response equals the given value."""
     return pct((d[R] == value).sum(), len(d))
 
-
-# --------------------------------------------------
-# 4. Metadata
-# --------------------------------------------------
 
 out = {
     "meta": {
         "source": (
-            "CFPB Consumer Complaint Database, "
-            "narratives archive (seven monthly exports)"
+            "CFPB Consumer Complaint Database, narratives archive "
+            "(seven monthly exports)"
         ),
         "period": "1 Jan 2026 to 31 Aug 2026",
         "files": per_file,
@@ -148,18 +126,11 @@ out = {
         "closed_definition": CLOSED,
         "closed_rows": len(c),
         "min_group_size": MIN_GROUP,
-        "firm": (
-            "typical mid-sized payments firm "
-            "(unnamed, labelled typical)"
-        )
+        "firm": "typical mid-sized payments firm (unnamed, labelled typical)"
     }
 }
 
-
-# --------------------------------------------------
-# 5. Whole-file figures
-# --------------------------------------------------
-
+# Whole-file figures.
 whole_closed = m[m[R].isin(CLOSED)]
 
 out["whole_file"] = {
@@ -171,8 +142,7 @@ out["whole_file"] = {
         n_all
     ),
     "monetary_relief_pct_of_closed": share(
-        whole_closed,
-        "Closed with monetary relief"
+        whole_closed, "Closed with monetary relief"
     ),
     "any_relief_pct_of_closed": pct(
         whole_closed[R].isin(CLOSED[1:]).sum(),
@@ -180,34 +150,21 @@ out["whole_file"] = {
     )
 }
 
-
-# --------------------------------------------------
-# 6. Main findings
-# --------------------------------------------------
-
+# Overall figures for the selected product slice.
 out["headline"] = {
     "explanation_only_pct": share(c, CLOSED[0]),
     "monetary_relief_pct": share(c, CLOSED[1]),
     "non_monetary_relief_pct": share(c, CLOSED[2]),
-    "any_relief_pct": pct(
-        c[R].isin(CLOSED[1:]).sum(),
-        len(c)
-    ),
+    "any_relief_pct": pct(c[R].isin(CLOSED[1:]).sum(), len(c)),
     "timely_yes_pct_of_slice_rows": pct(
-        (x["Timely response?"] == "Yes").sum(),
-        len(x)
+        (x["Timely response?"] == "Yes").sum(), len(x)
     ),
-    "timely_no_rows": int(
-        (x["Timely response?"] == "No").sum()
-    )
+    "timely_no_rows": int((x["Timely response?"] == "No").sum())
 }
 
 
-# --------------------------------------------------
-# 7. Grouping function
-# --------------------------------------------------
-
 def group(d, key):
+    """Calculate complaint outcomes by group, respecting the minimum size."""
     rows = []
 
     for k, g in d.groupby(key):
@@ -218,26 +175,16 @@ def group(d, key):
             "group": str(k),
             "closed": len(g),
             "explanation_only_pct": share(g, CLOSED[0]),
-            "any_relief_pct": pct(
-                g[R].isin(CLOSED[1:]).sum(),
-                len(g)
-            )
+            "any_relief_pct": pct(g[R].isin(CLOSED[1:]).sum(), len(g))
         })
 
     return rows
 
 
-# --------------------------------------------------
-# 8. Results by product
-# --------------------------------------------------
-
+# Results by product.
 out["by_product"] = group(c, "Product")
 
-
-# --------------------------------------------------
-# 9. Results by month and in-progress complaints
-# --------------------------------------------------
-
+# Results by month, including in-progress counts.
 c["month"] = (
     pd.to_datetime(c["Date received"])
     .dt.to_period("M")
@@ -262,33 +209,12 @@ for row in by_month:
 
 out["by_month"] = by_month
 
-
-# --------------------------------------------------
-# 10. Tag comparison
-# --------------------------------------------------
-# These categories distinguish complaints with:
-# - Older American only
-# - Servicemember only
-# - Both tags
-# - No tag
-#
-# Complaints with other tag combinations are not included
-# in these four groups. Their count is reported separately.
-
+# Tag diagnostics.
+# Tags may contain more than one category, so create mutually exclusive groups.
 t = c["Tags"].fillna("None").astype(str).str.strip()
 
-older = t.str.contains(
-    "Older American",
-    case=False,
-    na=False
-)
-
-service = t.str.contains(
-    "Servicemember",
-    case=False,
-    na=False
-)
-
+older = t.str.contains("Older American", case=False, na=False)
+service = t.str.contains("Servicemember", case=False, na=False)
 no_tag = t.str.lower().isin(["none", ""])
 
 tag_groups = [
@@ -328,23 +254,15 @@ out["tag_diagnostics"] = {
     "rows_in_four_groups": int(covered_by_groups.sum()),
     "rows_with_other_tag_combinations": int((~covered_by_groups).sum()),
     "note": (
-        "Tag groups are based on the Tags text field. "
-        "Check actual source values and category definitions "
-        "before interpreting group comparisons."
+        "Tag groups are based on the Tags text field. Check actual source "
+        "values and category definitions before interpreting comparisons."
     )
 }
 
-
-# --------------------------------------------------
-# 11. Company-level spread
-# --------------------------------------------------
-
+# Company-level spread, without publishing company names.
 g = c.groupby("Company").agg(
     n=("Company", "size"),
-    e=(
-        R,
-        lambda v: (v == CLOSED[0]).mean() * 100
-    )
+    e=(R, lambda v: (v == CLOSED[0]).mean() * 100)
 )
 
 big = g[g.n >= 100]
@@ -366,30 +284,23 @@ out["company_spread"] = {
     "buckets": [
         {
             "range": f"{lo}-{min(hi, 100)}%",
-            "companies": int(
-                ((big.e >= lo) & (big.e < hi)).sum()
-            )
+            "companies": int(((big.e >= lo) & (big.e < hi)).sum())
         }
         for lo, hi in bins
     ],
-    "note": (
-        "Companies are not named: the firm in this project is typical."
-    )
+    "note": "Companies are not named: the firm in this project is typical."
 }
 
-
-# --------------------------------------------------
-# 12. Write the output
-# --------------------------------------------------
-
+# Write the summary only; raw complaint records are not exported.
 with open("summary.json", "w", encoding="utf-8") as f:
-    json.dump(out, f, indent=2, ensure_ascii=False)
+    json.dump(out, f, indent=2, allow_nan=False)
 
 print(
-    "Wrote summary.json;",
+    "wrote summary.json;",
     len(c),
     "closed rows;",
     out["headline"]
 )
 
 print("Tag diagnostics:", out["tag_diagnostics"])
+print("Mutually exclusive tag groups:", out["by_tag"])
