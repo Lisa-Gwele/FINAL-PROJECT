@@ -80,7 +80,8 @@
   },
   "whole_file": {
     "credit_reporting_share_pct": 90.8,
-    "monetary_relief_pct_of_closed": 0.5
+    "monetary_relief_pct_of_closed": 0.5,
+    "any_relief_pct_of_closed": 30.2
   },
   "headline": {
     "explanation_only_pct": 79.2,
