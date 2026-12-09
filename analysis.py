@@ -55,9 +55,21 @@ out = {"meta": {
     "min_group_size": MIN_GROUP,
     "firm": "typical mid-sized payments firm (unnamed, labelled typical)"}}
 
+whole_closed = m[m[R].isin(CLOSED)]
+
 out["whole_file"] = {
-    "credit_reporting_share_pct": pct((m["Product"] == "Credit reporting or other personal consumer reports").sum(), n_all),
-    "monetary_relief_pct_of_closed": share(m[m[R].isin(CLOSED)], "Closed with monetary relief")}
+    "credit_reporting_share_pct": pct(
+        (m["Product"] == "Credit reporting or other personal consumer reports").sum(),
+        n_all
+    ),
+    "monetary_relief_pct_of_closed": share(
+        whole_closed, "Closed with monetary relief"
+    ),
+    "any_relief_pct_of_closed": pct(
+        whole_closed[R].isin(CLOSED[1:]).sum(),
+        len(whole_closed)
+    )
+}
 
 out["headline"] = {"explanation_only_pct": share(c, CLOSED[0]),
     "monetary_relief_pct": share(c, CLOSED[1]), "non_monetary_relief_pct": share(c, CLOSED[2]),
