@@ -268,7 +268,7 @@
     table("tagTable",
       [{ t: "Group" }, { t: "Closed", n: 1 }, { t: "Explanation only", n: 1 }],
       d.by_tag.map(function (r) { return [esc(r.group), fmt(r.closed), pct(r.explanation_only_pct)]; }));
-    el("tagSrc").innerHTML = "Same filters, using the <code>Tags</code> column. A complaint can carry both tags, so groups overlap. The differences are small.";
+    el("tagSrc").innerHTML = "Same filters, using the <code>Tags</code> column. The four groups are mutually exclusive: Older American only, Servicemember only, Both tags, and No tag. The differences are small; the source tag definitions should be checked before interpreting these comparisons.";
 
     el("metaFoot").textContent = "Source: " + m.source + ", " + m.period + ". Files: " + m.files.map(function (f) { return f.file; }).join("; ") + ". Summary computed once by analysis.py; this page reads summary.json only.";
   }
