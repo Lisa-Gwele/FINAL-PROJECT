@@ -27,8 +27,7 @@ Labels: observed (in the data), inferred (my conclusion).
 
 ## 3. Timeliness looks near-perfect
 - Question: Does the current timeliness measure reveal a problem with complaint outcomes?
-- Answer: 98.8% of slice rows have Timely response? = Yes (1,744 No of 147,377).
-- File and filter: slice; column Timely response?
+- Answer: 98.8% of the 147,377 rows in the selected slice have Timely response? = Yes; 1,744 rows have Timely response? = No. This measure includes complaints that are still in progress.
 - Check: Script only so far. To verify in Excel, filter the selected slice to Timely response? = No.
 - Label: observed
 - What it changes: Timeliness and relief measure different things. A timely response does not necessarily mean the customer received relief, and an explanation-only response does not establish that the customer was treated unfairly. Leadership should examine both measures rather than rely on timeliness alone.
