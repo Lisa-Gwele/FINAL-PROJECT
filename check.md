@@ -19,7 +19,13 @@
 - Note: first attempt gave 6,980; redone after clearing all filters.
 
 ## Check 3: January to February total (Excel vs script)
-- Script: 37,636. Excel: 37,637. Difference of one, cause not yet found.
+- Date: 9 December 2026
+- Script: 37,636. Excel: 37,637. Difference of one, cause not yet found.Date: 9 December 2026
+- Script result: 37,636
+- My Excel result: 37,636
+- Match: yes
+- Note: An earlier Excel result was 37,637. I repeated the check in Excel and obtained 37,636, matching the script result.
+- 
 ## Check 5: May three-product count (Excel vs script)
 - Date: 6 December 2026
 - File: CCDB_Export_18_May_2026.csv (downloaded again after the first copy was damaged)
