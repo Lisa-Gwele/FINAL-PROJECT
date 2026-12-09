@@ -35,7 +35,7 @@ Labels: observed (in the data), inferred (my conclusion).
 - File and filter: slice, grouped by month of Date received; closed complaints only.
 - Check: script only.
 - Label: observed
-- What it changes: The explanation-only share is flat across eight months, so this measure did not move. It says nothing about reopenings, which my data cannot show. My hunch's verdict is Can't tell.
+- What it changes: The explanation-only share stayed between 78.7% and 80.2% across the eight months examined, so this measure showed little variation. It cannot establish whether complaints were reopened because the dataset has no reopening field. My original Hunch therefore has a verdict of “Can't tell.”
 
 ## 5. Companies differ widely in how they close complaints
 - Question: Do companies close complaints the same way?
