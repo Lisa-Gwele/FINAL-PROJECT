@@ -171,14 +171,19 @@
   ],
   "by_tag": [
     {
-      "group": "Older American",
-      "closed": 12354,
-      "explanation_only_pct": 77.3
+      "group": "Older American only",
+      "closed": 10125,
+      "explanation_only_pct": 77.4
     },
     {
-      "group": "Servicemember",
-      "closed": 12789,
-      "explanation_only_pct": 78.5
+      "group": "Servicemember only",
+      "closed": 10560,
+      "explanation_only_pct": 78.8
+    },
+    {
+      "group": "Both tags",
+      "closed": 2229,
+      "explanation_only_pct": 77.2
     },
     {
       "group": "No tag",
@@ -186,6 +191,16 @@
       "explanation_only_pct": 79.4
     }
   ],
+  "tag_diagnostics": {
+    "closed_rows": 138911,
+    "older_american_tag_rows": 12354,
+    "servicemember_tag_rows": 12789,
+    "both_tags_rows": 2229,
+    "no_tag_rows": 115997,
+    "rows_in_four_groups": 138911,
+    "rows_with_other_tag_combinations": 0,
+    "note": "Tag groups are based on the Tags text field. Check actual source values and category definitions before interpreting comparisons."
+  },
   "company_spread": {
     "companies_with_closed": 672,
     "hidden_fewer_than_3": 279,
