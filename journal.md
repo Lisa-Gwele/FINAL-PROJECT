@@ -13,3 +13,9 @@ The decision is therefore, As Head of Customer Operations, I propose we stop usi
 For privacy concerns of the complainants, the app will not require the login, so their names will not be reflected in the complaint.
 
 7/12/2026 my verdict today is "can't tell " because the missing fields belong in what the data cannot tell me .
+
+9/12/2026 I have been struggling with understanding the relationship between my hypothetical company, the real CFPB dataset, the Cash App case, and the leadership decision i am expected to make. Firstly I know that i am acting or assuming the seat of Head of Consumer operations at a typical company, but i needed to understand what this meant in real practice. I think genuinely i was getting confused if my typical company is mimicking the Cash App. i needed to understand whether i am investigating the Cash App's problem directly or imagining a similar problem at my hypothetical company.
+
+One of my struggles was to understand if this is what companies do in real life, do the actually analyze data from other companies to identify risks and improve their own product or operations.
+
+I also needed to understand my responsibility as a leader, needed to establish how evidence from other companies could support a decision about my hypothetical company without pretending to have access to its internal data. i believe this resulted from the approach from CA1 and CA2 where we had the data packages and all we did was just to analyze it.
