@@ -45,7 +45,7 @@ Labels: observed (in the data), inferred (my conclusion).
 - Label: observed
 - What it changes: closing practice varies enormously, so "closed" does not mean the same thing across firms.
 
-## 6. Recent months look different only because complaints are still open
+## 6. Recent months have more complaints still in progress.
 - Question: Are recent months comparable?
 - Answer: In progress rows: 1,725 in July and 6,149 in August (bureaus excluded), near zero before May.
 - File and filter: slice; Company response to consumer = In progress, by month.
