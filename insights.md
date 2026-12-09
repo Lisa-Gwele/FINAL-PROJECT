@@ -8,7 +8,7 @@ Labels: observed (in the data), inferred (my conclusion).
 ## 1. The whole file hides how payments-type complaints end (a total that misleads)
 - Question: What does the full file say about how complaints end, compared with my slice?
 - Answer: Credit reporting is 4,405,605 of 4,851,531 rows (90.8%). Across all closed complaints, monetary relief is 0.5% and any relief 30.2%. In my slice, monetary relief is 13.8% and any relief 20.8%.
-- Denominator caution: The whole-file figures and selected-slice figures describe different populations. The percentage should not be compared as if the refer to the same group.
+- Denominator caution: The whole-file figures and selected-slice figures describe different populations. The percentages should not be compared as if they refer to the same group.
 - File and filter:  All seven files; the selected slice uses the three specified products and excludes Experian, Equifax and TransUnion.
 - Check: The script reports these figures. The credit-reporting count and the whole-file relief percentages still need an independent check.
 - Label: observed, subject to the stated checks.
@@ -16,9 +16,9 @@ Labels: observed (in the data), inferred (my conclusion).
 
 ## 2. Most closed complaints in my slice end with an explanation only
 - Question: How do closed complaints end in a payments-type slice?
-- Answer:Of 138,911 closed complaints, 79.2% ended with an explanation only, 13.8% with monetary relief and 7.0% with non-monetary relief.
+- Answer: Of 138,911 closed complaints, 79.2% ended with an explanation only, 13.8% with monetary relief and 7.0% with non-monetary relief.
 - File and filter: Selected slice; Company response to consumer is one of the three defined closed values.
-- Check:Slice counts per file were reproduced in Excel (Checks 1 to 8). The response shares are currently supported by the script and should be independently checked if possible.
+- Check: Slice counts per file were reproduced in Excel (Checks 1 to 8). The response shares are currently supported by the script and should be independently checked if possible.
 - Label: observed
 - What it changes: The share of closed complaints receiving a recorded form of relief may be a more informative outcome measure than timeliness alone. An explanation-only response does not, by itself, prove that the complaint was mishandled or unresolved.
 
@@ -30,7 +30,7 @@ Labels: observed (in the data), inferred (my conclusion).
 - Label: observed
 - What it changes: Timeliness and relief measure different things. A timely response does not necessarily mean the customer received relief, and an explanation-only response does not establish that the customer was treated unfairly. Leadership should examine both measures rather than rely on timeliness alone.
 
-## 4. The explanation-only share is flat over eight months (only scale shows this)
+## 4. The explanation-only share is relatively stable across eight months
 - Question: Is the share changing over time?
 - Answer: Monthly share of closed complaints with explanation only stays between 78.7% and 80.2% from January to August 2026.
 - File and filter: slice, grouped by month of Date received; closed complaints only.
@@ -42,9 +42,9 @@ Labels: observed (in the data), inferred (my conclusion).
 - Question: Do companies close complaints the same way?
 - Answer: Among 86 companies with 100 or more closed complaints, the explanation-only share ranges from 38.7% to 100%, with a median of 91.7%. Of these companies, 47 have a rate of at least 90%, while 7 have a rate of 60% or below. Of 672 companies with closed complaints, 279 have fewer than three closed complaints and are hidden from the company-level comparison.
 - File and filter: slice, closed complaints, grouped by Company.
-- Check:Script only so far. To verify in Excel, select one company and compare its closed-complaint count with its explanation-only count.
+- Check: Script only so far. To verify in Excel, select one company and compare its closed-complaint count with its explanation-only count.
 - Label: observed
-- What it changes: cThe variation supports investigating differences in complaint-handling practices. It does not, on its own, prove that organisational culture caused the differences or that a higher explanation-only rate means poorer treatment. Complaint mix and other factors may also matter.
+- What it changes: The variation supports investigating differences in complaint-handling practices. It does not, on its own, prove that organisational culture caused the differences or that a higher explanation-only rate means poorer treatment. Complaint mix and other factors may also matter.
 
 ## 6. Recent months have more complaints still in progress.
 - Question: Are recent months comparable?
@@ -54,7 +54,7 @@ Labels: observed (in the data), inferred (my conclusion).
 - Label: observed
 - What it changes: Recent months contain more complaints that have not yet been closed in the dataset. Comparing closure outcomes using closed complaints as the denominator helps avoid mixing unresolved cases into the closure-outcome percentages. The data does not prove that the larger in-progress counts are the only reason recent monthly figures differ.
 
-## Also noted (no difference found)
+## Also noted: tag comparison requires verification
 - Current reported figures: Older American = 77.3% explanation-only among 12,354 closed complaints; Servicemember = 78.5% among 12,789; No tag = 79.4% among 115,997.
 - Check required: These reported group counts sum to more than the overall 138,911 closed complaints. Before interpreting the comparison, verify the by_tag calculation and determine whether the categories overlap or use different counting rules.
 - Interpretation: Do not conclude that tagged customers received better or worse treatment until the grouping and denominators are confirmed.
