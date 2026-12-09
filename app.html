@@ -151,7 +151,7 @@
     <p class="small">Do not type account numbers, your full name or other personal details.</p>
     <label for="cref">Complaint reference (optional)</label>
     <input type="text" id="cref" maxlength="40" autocomplete="off">
-    <div class="row"><button type="submit">Send my concern</button></div>
+    <div class="row"><button type="submit">Save demonstration concern</button></div>
     <p id="formMsg" aria-live="polite"></p>
   </form>
 
@@ -315,7 +315,7 @@
     var c = { id: "C" + String(Date.now()).slice(-6), type: t, text: x, ref: el("cref").value.trim(), when: new Date().toISOString(), status: "Received" };
     store.push(c); save();
     el("ctext").value = ""; el("cref").value = ""; el("ctype").value = "";
-    msg.textContent = canStore ? "Sent. Your concern " + c.id + " is listed below with today's date." : "Sent, but this browser would not save it, so it will disappear when you close the page.";
+    msg.textContent = canStore ? "Saved in this browser only. Your demonstration concern " + c.id + " is listed below with today's date. It has not been sent to a real team." : "This browser could not save your concern. It has not been sent to a real team, and it will disappear when you close the page.";
     refresh();
   });
 
