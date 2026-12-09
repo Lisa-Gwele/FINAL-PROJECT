@@ -1,8 +1,11 @@
 # Insight register
 
 Data: seven CFPB Consumer Complaint Database exports, 1 Jan to 31 Aug 2026, merged: 4,851,531 rows.
+
 Slice (preparation step): Product in (Credit card; Checking or savings account; Money transfer, virtual currency, or money service) = 151,136 rows; minus Experian, Equifax, TransUnion = 147,377 rows.
+
 "Closed" = Company response to consumer is one of: Closed with explanation, Closed with monetary relief, Closed with non-monetary relief.
+
 Labels: observed (in the data), inferred (my conclusion).
 
 ## 1. The whole file hides how payments-type complaints end (a total that misleads)
@@ -55,19 +58,13 @@ Labels: observed (in the data), inferred (my conclusion).
 - What it changes: Recent months contain more complaints that have not yet been closed in the dataset. Comparing closure outcomes using closed complaints as the denominator helps avoid mixing unresolved cases into the closure-outcome percentages. The data does not prove that the larger in-progress counts are the only reason recent monthly figures differ.
 
  ## 7. Tag comparison: mutually exclusive groups checked
-
 - Question: Do explanation-only outcomes differ across the tag groups?
 - Answer: Among closed complaints, the explanation-only share was 77.4% for Older American only (10,125 complaints), 78.8% for Servicemember only (10,560), 77.2% for Both tags (2,229), and 79.4% for No tag (115,997).
 - File and filter: Selected slice; closed complaints grouped into four mutually exclusive categories based on the Tags field.
-- Check: The updated script reports 138,911 closed rows across the four groups, with zero rows outside them. The Older American and Servicemember tag totals overlap because 2,229 complaints carry both tags.
+- Check: The updated script reports 138,911 closed rows across the four groups, with zero rows outside them. The original Older American and Servicemember tag totals overlap because 2,229 complaints carry both tags. The four groups reported here are mutually exclusive.
 - Label: Observed, subject to checking the source tag definitions and calculations.
 - What it changes: The explanation-only percentages are relatively close across the four groups. These figures do not establish that one group received better or worse treatment. Further evidence would be needed to assess differences in complaint handling or customer outcomes.
  
-
-## Also noted: tag comparison requires verification
-- Current reported figures: Older American = 77.3% explanation-only among 12,354 closed complaints; Servicemember = 78.5% among 12,789; No tag = 79.4% among 115,997.
-- Check required: These reported group counts sum to more than the overall 138,911 closed complaints. Before interpreting the comparison, verify the by_tag calculation and determine whether the categories overlap or use different counting rules.
-- Interpretation: Do not conclude that tagged customers received better or worse treatment until the grouping and denominators are confirmed.
 
 ## What the data cannot tell me
 - There is no field for reopened complaints, repeat contact or AI use, so this dataset cannot directly test those questions.
