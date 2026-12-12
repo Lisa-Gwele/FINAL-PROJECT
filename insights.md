@@ -21,14 +21,15 @@ Labels: observed (in the data), inferred (my conclusion).
 - Question: How do closed complaints end in a payments-type slice?
 - Answer: Of 138,911 closed complaints, 79.2% ended with an explanation only, 13.8% with monetary relief and 7.0% with non-monetary relief.
 - File and filter: Selected slice; Company response to consumer is one of the three defined closed values.
-- Check: Slice counts per file were reproduced in Excel (Checks 1 to 8). The response shares are currently supported by the script and should be independently checked if possible.
+- Check: Slice counts per file were reproduced in Excel (Checks 1 to 8). The response shares were reproduced by an independent recomputation using a different method (Check 10), and the March figures were reproduced in Excel (Check 9).
 - Label: observed
 - What it changes: The share of closed complaints receiving a recorded form of relief may be a more informative outcome measure than timeliness alone. An explanation-only response does not, by itself, prove that the complaint was mishandled or unresolved.
 
 ## 3. Timeliness looks near-perfect
 - Question: Does the current timeliness measure reveal a problem with complaint outcomes?
 - Answer: 98.8% of the 147,377 rows in the selected slice have Timely response? = Yes; 1,744 rows have Timely response? = No. This measure includes complaints that are still in progress.
-- Check: Script only so far. To verify in Excel, filter the selected slice to Timely response? = No.
+- File and filter: selected slice (147,377 rows); column Timely response?
+- Check: the 98.8% was reproduced by an independent recomputation using a different method (Check 10).
 - Label: observed
 - What it changes: Timeliness and relief measure different things. A timely response does not necessarily mean the customer received relief, and an explanation-only response does not establish that the customer was treated unfairly. Leadership should examine both measures rather than rely on timeliness alone.
 
@@ -42,7 +43,7 @@ Labels: observed (in the data), inferred (my conclusion).
 
 ## 5. Companies differ widely in how they close complaints
 - Question: Do companies close complaints the same way?
-- Answer: Among 86 companies with 100 or more closed complaints, the explanation-only share ranges from 38.7% to 100%, with a median of 91.7%. Of these companies, 47 have a rate of at least 90%, while 7 have a rate of 60% or below. Of 672 companies with closed complaints, 279 have fewer than three closed complaints and are hidden from the company-level comparison.
+- Answer: Among 86 companies with 100 or more closed complaints, the explanation-only share ranges from 38.7% to 100%, with a median of 91.7%. Of these companies, 47 have a rate of at least 90%, while 7 have a rate below 60%. Of 672 companies with closed complaints, 279 have fewer than three closed complaints and are hidden from the company-level comparison.
 - File and filter: slice, closed complaints, grouped by Company.
 - Check: Script only so far. To verify in Excel, select one company and compare its closed-complaint count with its explanation-only count.
 - Label: observed

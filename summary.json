@@ -201,6 +201,32 @@
     "rows_with_other_tag_combinations": 0,
     "note": "Tag groups are based on the Tags text field. Check actual source values and category definitions before interpreting comparisons."
   },
+  "by_channel": [
+    {
+      "group": "Web",
+      "closed": 127550,
+      "share_of_closed_pct": 91.8,
+      "explanation_only_pct": 79.1
+    },
+    {
+      "group": "Referral",
+      "closed": 5519,
+      "share_of_closed_pct": 4.0,
+      "explanation_only_pct": 78.5
+    },
+    {
+      "group": "Phone",
+      "closed": 4554,
+      "share_of_closed_pct": 3.3,
+      "explanation_only_pct": 80.6
+    },
+    {
+      "group": "Postal mail",
+      "closed": 1288,
+      "share_of_closed_pct": 0.9,
+      "explanation_only_pct": 82.5
+    }
+  ],
   "company_spread": {
     "companies_with_closed": 672,
     "hidden_fewer_than_3": 279,

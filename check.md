@@ -1,7 +1,7 @@
 # Checks log
 
 ## Check 1: Block, Inc. count (Excel vs script)
-- Date: [06/12/2025]
+- Date: 6 December 2026
 - File: CCDB_Export_15_January_2026_through_February_2026.csv
 - Filters: Product in (Credit card; Checking or savings account; Money transfer, virtual currency, or money service); Company = Block, Inc.; Company response to consumer = Closed with explanation
 - Script result: 2,340
@@ -10,7 +10,7 @@
 - Note: without the Product filter I got 2,584, because it includes other products.
 
 ## Check 2: March three-product count (Excel vs script)
-- Date: [06/12/2025]
+- Date: 6 December 2026
 - File: CCDB_Export_16_March_2026.csv
 - Filter: Product in (same three values)
 - Script result: 19,543
@@ -18,14 +18,23 @@
 - Match: yes
 - Note: first attempt gave 6,980; redone after clearing all filters.
 
-## Check 3: January to February total (Excel vs script)
-- Date: 9 December 2026
-- Script: 37,636. Excel: 37,637. Difference of one, cause not yet found.Date: 9 December 2026
+## Check 3: January to February three-product count (Excel vs script)
+- Date: 9 December 2026 (repeat of an earlier check)
+- File: CCDB_Export_15_January_2026_through_February_2026.csv
+- Filter: Product in (Credit card; Checking or savings account; Money transfer, virtual currency, or money service)
 - Script result: 37,636
 - My Excel result: 37,636
 - Match: yes
-- Note: An earlier Excel result was 37,637. I repeated the check in Excel and obtained 37,636, matching the script result.
-- 
+- Note: my first Excel attempt gave 37,637, a difference of one. I repeated the check and got 37,636, matching the script. I did not establish what caused the first result.
+
+## Check 4: April three-product count (Excel vs script)
+- Date: 6 December 2026
+- File: CCDB_Export_17_April_2026.csv (downloaded again after the first copy was damaged)
+- Filter: same three Product values
+- Script result: 19,360 of 618,293 rows
+- My Excel result: 19,360
+- Match: yes
+
 ## Check 5: May three-product count (Excel vs script)
 - Date: 6 December 2026
 - File: CCDB_Export_18_May_2026.csv (downloaded again after the first copy was damaged)
@@ -64,7 +73,8 @@
 - Headers identical across all files. No duplicate Complaint IDs within or across files.
 - Three-product slice across all files: 151,136 rows.
 
-Preparation: three-product slice, 151,136 rows. Excluded Company = TRANSUNION INTERMEDIATE HOLDINGS, INC. (1,332), Experian Information Solutions Inc. (1,315), EQUIFAX, INC. (1,112). Rows after: 147,377. Reason: credit bureaus are not payments firms. Sensitivity: explanation-only share of closed complaints is 78.9% with them and 79.2% without.
+## Preparation step
+Three-product slice, 151,136 rows. Excluded Company = TRANSUNION INTERMEDIATE HOLDINGS, INC. (1,332), Experian Information Solutions Inc. (1,315), EQUIFAX, INC. (1,112). Rows after: 147,377. Reason: credit bureaus are not payments firms. Sensitivity: explanation-only share of closed complaints is 78.9% with them and 79.2% without.
 
 ## Check 9: March closed complaints, bureaus excluded (Excel vs page)
 - Date: 6 December 2026
@@ -79,3 +89,10 @@ Preparation: three-product slice, 151,136 rows. Excluded Company = TRANSUNION IN
   - Share ending in explanation only: 15,238 / 19,135 = 79.6%
 - Page (app.html, month table, March 2026): 19,135 closed, 79.6% explanation only
 - Match: yes
+
+## Check 10: Independent recomputation of the headline (second method)
+- Date: 12 December 2026
+- File: check_independent.py (Python csv module only, no pandas; separate logic from analysis.py)
+- Run on: the seven CCDB exports
+- Output: rows 4,851,531; three-product rows 151,136; bureau rows removed 3,759; rows after 147,377; closed 138,911; explanation only 79.2%; monetary relief 13.8%; non-monetary relief 7.0%; any relief 20.8%; timely 98.8% of slice rows
+- Compared with summary.json: all match

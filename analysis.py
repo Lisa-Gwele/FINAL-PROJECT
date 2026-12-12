@@ -39,7 +39,8 @@ COLS = [
     "Company",
     R,
     "Timely response?",
-    "Tags"
+    "Tags",
+    "Submitted via"
 ]
 
 # Validate that the expected files and columns exist.
@@ -258,6 +259,19 @@ out["tag_diagnostics"] = {
         "values and category definitions before interpreting comparisons."
     )
 }
+
+# Results by submission channel (accessibility point).
+by_channel = []
+for k, d in c.groupby("Submitted via"):
+    if len(d) < MIN_GROUP:
+        continue
+    by_channel.append({
+        "group": str(k),
+        "closed": len(d),
+        "share_of_closed_pct": pct(len(d), len(c)),
+        "explanation_only_pct": share(d, CLOSED[0])
+    })
+out["by_channel"] = sorted(by_channel, key=lambda r: -r["closed"])
 
 # Company-level spread, without publishing company names.
 g = c.groupby("Company").agg(
