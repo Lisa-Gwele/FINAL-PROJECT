@@ -23,3 +23,11 @@ I also needed to understand my responsibility as a leader, needed to establish h
 Taking into consideration the feedback, as a way to avoid assuming that a complaint was closed without a customer's problem being resolved, I have changed the Headline to "How do closed complaints end?"
 also revised the opening paragraph to reflect clearly that the project examines how complaints are recorded as ending, rather than claiming to know the customer's altimate outcome.
 
+9/12/2026
+For the very first time I used Python, my ai suggested that I use it as another method to make an independent analyses to what is have produced. I had to use it because the CFPB Consumer Complaint Database CSV files contained 4 851 531 rows, so combining and checking all of the records manually in excel would be slow. I used analysis.py to read the seven monthly complaint exports, covering January to August. I then filtered the complaints and selected 3 categories excluding the complaints involving Experian. Equifax, and TransUnion, which removed 3 759 and left 147 377 complaints.
+
+Python identified 138 911 closed complaints in the selected dataset and calculated the complaints outcomes and timeliness figures. We grouped the results by product, month, consumer tags and company. Also included safeguards to hide small group figures and avoid exposing company names in the company-level summary.
+
+
+
+
