@@ -47,7 +47,7 @@
 - Claude suggested option A: stop using "answered on time" as the headline and replace it with the relief share.
 - Options: A; B (keep timeliness, report relief beside it, review explanation-only closures); change nothing.
 - Criteria: fit with the evidence; a board can approve or refuse it; it discards nothing useful.
-- Decided by: timeliness is 98.8% and still flags 1,744 late complaints, so it is incomplete, not wrong. I changed app.html to B on [date from History]. Claude later also favoured B.
+- Decided by: timeliness is 98.8% and still flags 1,744 late complaints, so it is incomplete, not wrong. I changed app.html to B on 09/12/2026. Claude later also favoured B.
 - Would change my mind: my firm's records showing timeliness targets push staff to close cases early.
 
 ## How I decide
