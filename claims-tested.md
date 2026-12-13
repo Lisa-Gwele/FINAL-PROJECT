@@ -1,7 +1,7 @@
 # Three claims tested against the data
 
 ## Claim 1 (regulator): companies respond on time to more than 99% of complaints
-- Source: CFPB, Consumer Response Annual Report 2025 (March 2026), https://files.consumerfinance.gov/f/documents/cfpb_2025-cr-annual-report_2026-03.pdf [add the page number where I found it].
+- Source: CFPB, Consumer Response Annual Report 2025 (March 2026), https://files.consumerfinance.gov/f/documents/cfpb_2025-cr-annual-report_2026-03.pdf.
 - Test: the Timely response? column, all seven files, Jan to Aug 2026.
 - Result: whole file 4,830,462 Yes of 4,851,531 rows = 99.57% (21,069 No). My slice (three products, bureaus excluded): 147,377 rows, 1,744 No = 98.82%.
 - Verdict: Holds for the whole file; does not hold for my payments-type slice.
