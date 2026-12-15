@@ -16,7 +16,10 @@ The prototype also hides company names as it presents an aggregated complaint in
 
 7–9 December — Understanding leadership and evidence
 
-After Victor's review my verdict today is "can't tell " because the missing fields belong in what the data cannot tell me, My hunch was developed thinking of the possible use of AI in the complaints, developed from previous class work, in which we saw how AI was used in complaints and, on the board it looked like there was a success of people being helped within a short period of time, yet when we looked deeper in the data we established that the Ai was indeed closing the complaints on time but people were not granted the relief sought, where an escalation was needed, such did not happen and there was evidence of more tickets being opened despite more being closed. unfortunately the dataset did not support my hunch on the use of AI and reopening of tickets but rather the data showed that there we more more complaints closed with just explanation only, less monetary relief. 
+After Victor's review my verdict today is "can't tell " because the missing fields belong in what the data cannot tell me, My hunch was developed thinking of the possible use of AI in the complaints, developed from previous class work, in which we saw how AI was used in complaints and, on the board it looked like there was a success of people being helped within a short period of time, yet when we looked deeper in the data we established that the Ai was indeed closing the complaints on time but people were not granted the relief sought, where an escalation was needed, such did not happen and there was evidence of more tickets being opened despite more being closed. unfortunately the dataset did not support my hunch on the use of AI and reopening of tickets but rather the data showed that there we more more complaints closed with just explanation only, less monetary relief.
+
+The Block order and my typical company
+
 Also the case evidence showed that the closure without monetary relief was referred to as "win rate" which is something that raises concern, as it may seem like (inferred) the company did what was necessary not to pay out complainants and somehow I can claim that they were avoiding payouts rather than issuing the customer with appropriate relief. This win rate sounds like the organisation counts not paying out as success, and this will directly influence the employees' priorities, clearly in this case they will continue closing cases without escalating them or trying to avoid payments at any cost. 
 Also it was established that the company was using bulk messages to clear the queue, as way to close old cases but not resolving the customer's issues, the messages were asking if the customer did not receive a relief yet they knew very well they did not grant any relief.
 
@@ -31,12 +34,18 @@ Taking into consideration the Victor's  feedback, as a way to avoid assuming tha
 also revised the opening paragraph to reflect clearly that the project examines how complaints are recorded as ending, rather than claiming to know the customer's altimate outcome.
 
 9 December — Python analysis
+
 For the very first time I used Python, my ai suggested that I use it as another method to make an independent analyses to what is have produced. I had to use it because the CFPB Consumer Complaint Database CSV files contained 4 851 531 rows, so combining and checking all of the records manually in excel would be slow. I used analysis.py to read the seven monthly complaint exports, covering January to August. I then filtered the complaints and selected 3 categories excluding the complaints involving Experian. Equifax, and TransUnion, which removed 3 759 and left 147 377 complaints.
 Python identified 138 911 closed complaints in the selected dataset and calculated the complaints outcomes and timeliness figures. We grouped the results by product, month, consumer tags and company. Also included safeguards to hide small group figures and avoid exposing company names in the company-level summary.
 
+10 December - Python and the second Check 
+
 I used python as another method to verify my findings, "repeatable analysis method", instead of manually counting the records, python was used to apply the same filters, calculate the results and produce the figures that i could check again. It produced analysis.py which can be ran with the same source files to reproduce the calculated results. This has really supported my leadership decision as it provided more evidentiary support to make a decision and did not only relied on what the AI reproduced, so it came in handy as a checker. 
 
+12 December- From Decision A to B
 
+Claude suggested we move from decision A to B and i asked why. the answer was that the timeliness is incomplete, so the Decision B was adding the missing measure at the cost of nothing being removed, so now the relief share would show how complaints end which cannot be told by timeliness.
+This matched my app.html as it already said B, so choosing it meant only the landing page will need the update.
 
 15 December — Questioning the dataset scope
 
