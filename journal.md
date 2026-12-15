@@ -50,3 +50,5 @@ This matched my app.html as it already said B, so choosing it meant only the lan
 15 December — Questioning the dataset scope
 
 I should also mention that 79.2% uses the 138 911 closed complaints, not all 147 377 complaints that remained after excluding the bureau. The reason is that i did not count the "in progress" as closed. So the 79.2% figure uses 138 911 as a denominator not 147 377. At first i didn't understand why we were excluding the bureau, i asked why claude was removing them, and an explanation was that the aren't payments firms as my firm is imagined as a payment app and bureaus got to be in my three-product slice because people complain to them about credit cards. This however informed my decision to exclude them. We also found that the explanation only share with and without them barely moves.
+
+Before committing my hunch I had it written down with a few notes, that were prepared to inform me on how to go about this project. This are saved in a folder called human-traces. 
