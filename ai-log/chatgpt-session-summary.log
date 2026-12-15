@@ -1,0 +1,145 @@
+# ChatGPT session summary (9 December 2026)
+
+This is a summary of one ChatGPT review session, not a word-for-word transcript. The leftover instruction line at the end of the original file has been removed. The share link is in links.txt.
+
+AI.LOG
+Project: H9LOCHFFT — The Leadership Case, Built
+Conversation export: 9 December 2026
+Scope: Dataset verification, summary.json, and analysis.py review
+
+USER: this is sammary jason {
+  "meta": {
+    "source": "CFPB Consumer Complaint Database, narratives archive (seven monthly exports)",
+    "period": "1 Jan 2026 to 31 Aug 2026",
+    "files": [
+      {"file": "CCDB_Export_15_January_2026_through_February_2026.csv", "rows": 1038383, "three_product_rows": 37636, "headers_match": true, "first_date": "2026-01-01", "last_date": "2026-02-28"},
+      {"file": "CCDB_Export_16_March_2026.csv", "rows": 614945, "three_product_rows": 19543, "headers_match": true, "first_date": "2026-03-01", "last_date": "2026-03-31"},
+      {"file": "CCDB_Export_17_April_2026.csv", "rows": 618293, "three_product_rows": 19360, "headers_match": true, "first_date": "2026-04-01", "last_date": "2026-04-30"},
+      {"file": "CCDB_Export_18_May_2026.csv", "rows": 619940, "three_product_rows": 18331, "headers_match": true, "first_date": "2026-05-01", "last_date": "2026-05-31"},
+      {"file": "CCDB_Export_19_June_2026.csv", "rows": 620794, "three_product_rows": 18161, "headers_match": true, "first_date": "2026-06-01", "last_date": "2026-06-30"},
+      {"file": "CCDB_Export_20_July_2026.csv", "rows": 672036, "three_product_rows": 19464, "headers_match": true, "first_date": "2026-07-01", "last_date": "2026-07-31"},
+      {"file": "CCDB_Export_21_August_2026.csv", "rows": 667140, "three_product_rows": 18641, "headers_match": true, "first_date": "2026-08-01", "last_date": "2026-08-31"}
+    ],
+    "rows_all_files": 4851531,
+    "filter_three_products": [
+      "Money transfer, virtual currency, or money service",
+      "Checking or savings account",
+      "Credit card"
+    ],
+    "rows_three_products": 151136,
+    "bureau_rows_removed": 3759,
+    "rows_after_bureaus_removed": 147377,
+    "closed_definition": [
+      "Closed with explanation",
+      "Closed with monetary relief",
+      "Closed with non-monetary relief"
+    ],
+    "closed_rows": 138911,
+    "min_group_size": 3,
+    "firm": "typical mid-sized payments firm (unnamed, labelled typical)"
+  },
+  "whole_file": {
+    "credit_reporting_share_pct": 90.8,
+    "monetary_relief_pct_of_closed": 0.5,
+    "any_relief_pct_of_closed": 30.2
+  },
+  "headline": {
+    "explanation_only_pct": 79.2,
+    "monetary_relief_pct": 13.8,
+    "non_monetary_relief_pct": 7.0,
+    "any_relief_pct": 20.8,
+    "timely_yes_pct_of_slice_rows": 98.8,
+    "timely_no_rows": 1744
+  },
+  "by_product": [
+    {"group": "Checking or savings account", "closed": 56379, "explanation_only_pct": 81.7, "any_relief_pct": 18.3},
+    {"group": "Credit card", "closed": 57680, "explanation_only_pct": 74.3, "any_relief_pct": 25.7},
+    {"group": "Money transfer, virtual currency, or money service", "closed": 24852, "explanation_only_pct": 84.8, "any_relief_pct": 15.2}
+  ],
+  "by_month": [
+    {"group": "2026-01", "closed": 19814, "explanation_only_pct": 79.2, "any_relief_pct": 20.8, "in_progress": 0},
+    {"group": "2026-02", "closed": 16207, "explanation_only_pct": 78.7, "any_relief_pct": 21.3, "in_progress": 3},
+    {"group": "2026-03", "closed": 19135, "explanation_only_pct": 79.6, "any_relief_pct": 20.4, "in_progress": 6},
+    {"group": "2026-04", "closed": 18860, "explanation_only_pct": 79.8, "any_relief_pct": 20.2, "in_progress": 12},
+    {"group": "2026-05", "closed": 17742, "explanation_only_pct": 78.7, "any_relief_pct": 21.3, "in_progress": 41},
+    {"group": "2026-06", "closed": 17683, "explanation_only_pct": 78.7, "any_relief_pct": 21.3, "in_progress": 119},
+    {"group": "2026-07", "closed": 17357, "explanation_only_pct": 78.8, "any_relief_pct": 21.2, "in_progress": 1725},
+    {"group": "2026-08", "closed": 12113, "explanation_only_pct": 80.2, "any_relief_pct": 19.8, "in_progress": 6149}
+  ],
+  "by_tag": [
+    {"group": "Older American only", "closed": 10125, "explanation_only_pct": 77.4},
+    {"group": "Servicemember only", "closed": 10560, "explanation_only_pct": 78.8},
+    {"group": "Both tags", "closed": 2229, "explanation_only_pct": 77.2},
+    {"group": "No tag", "closed": 115997, "explanation_only_pct": 79.4}
+  ],
+  "tag_diagnostics": {
+    "closed_rows": 138911,
+    "older_american_tag_rows": 12354,
+    "servicemember_tag_rows": 12789,
+    "both_tags_rows": 2229,
+    "no_tag_rows": 115997,
+    "rows_in_four_groups": 138911,
+    "rows_with_other_tag_combinations": 0,
+    "note": "Tag groups are based on the Tags text field. Check actual source values and category definitions before interpreting comparisons."
+  },
+  "company_spread": {
+    "companies_with_closed": 672,
+    "hidden_fewer_than_3": 279,
+    "companies_100_plus": 86,
+    "min_pct": 38.7,
+    "median_pct": 91.7,
+    "max_pct": 100.0,
+    "buckets": [
+      {"range": "0-60%", "companies": 7},
+      {"range": "60-80%", "companies": 20},
+      {"range": "80-90%", "companies": 12},
+      {"range": "90-100%", "companies": 47}
+    ],
+    "note": "Companies are not named: the firm in this project is typical."
+  }
+}
+
+ASSISTANT: Explained that the headline explanation-only rate is 79.2%, while 79.4% is the “No tag” group. Identified internal consistency checks:
+- Seven file row counts sum to 4,851,531.
+- 151,136 product rows minus 3,759 credit-bureau rows = 147,377.
+- 147,377 filtered rows minus 138,911 closed rows = 8,466 not in the three defined closed statuses.
+- 79.2% + 13.8% + 7.0% = 100%; relief = 20.8%.
+Clarified that these checks do not independently verify calculations against raw CSVs.
+
+USER: Asked how to check the file on GitHub.
+ASSISTANT: Guided user to repository https://github.com/lisa-gwele/FINAL-PROJECT, find summary.json, and search values.
+
+USER: Shared tag_diagnostics:
+"closed_rows": 138911,
+"older_american_tag_rows": 12354,
+"servicemember_tag_rows": 12789,
+"both_tags_rows": 2229,
+"no_tag_rows": 115997,
+"rows_in_four_groups": 138911,
+"rows_with_other_tag_combinations": 0
+ASSISTANT: Explained these values and cautioned tag classification needs checking against actual source values.
+
+USER: Said "explanation_only_pct": 79.4.
+ASSISTANT: Explained that 79.4% belongs to the “No tag” group in by_tag; headline overall is 79.2%.
+
+USER: Pasted full summary.json again.
+ASSISTANT: Acknowledged reading it, explained headline 79.2%, any relief 20.8%, No tag 79.4%, closed complaints 138,911, filtered rows 147,377. Noted output JSON differs from the Python code that calculates it.
+
+USER: Asked what was needed.
+ASSISTANT: Requested analysis.py, then user pasted it.
+
+USER: Pasted complete analysis.py from GitHub.
+ASSISTANT: Reviewed code and flagged:
+1. Timely-response percentage uses x (147,377 filtered rows, including in-progress), not only closed records.
+2. Tag classification should be checked against actual source values.
+3. Duplicate complaint-ID check may be strict; need confirm exports do not overlap.
+4. Company bureau regex removes any company name containing Experian, Equifax, or TransUnion, not necessarily only the three bureaus.
+Suggested inspect original CSVs locally.
+
+USER: Said no data folder on GitHub.
+ASSISTANT: Clarified CSVs do not need to be on GitHub and asked user to locate them locally.
+USER: Corrected that assistant knows they have CSV files on computer.
+ASSISTANT: Apologized and explained local files cannot be directly inspected unless uploaded/accessed; asked for analysis.py file upload, but user had already pasted its code. This was redundant; avoid repeating requests for files/code the user already gave.
+
+USER: Asked: "download this conversation as ai.log"
+
