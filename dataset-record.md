@@ -6,7 +6,7 @@
 - Link: https://www.consumerfinance.gov/foia-requests/foia-electronic-reading-room/cfpb-consumer-complaint-database-narratives-archive/
 - Licence: no formal licence is stated. The CFPB says the complaint data it publishes is freely available to use, analyze and build on (consumerfinance.gov/data-research/consumer-complaints/, checked 6 December 2026). Data.gov lists "No license information was provided".
 - Type: open data (real complaints made by consumers). The firm in my story is typical and fictitious; the data is not synthetic.
-- Downloaded: 6 December 2026 (seven monthly files; the first copies of April, May, June and July were damaged and downloaded again) [confirm the dates from your downloads folder]
+- Downloaded: 6 December 2026 (seven monthly files; the first copies of April, May, June and July were damaged and downloaded again)
 - Size: 4,851,531 rows and 16 columns (main table)
 
 | File | Rows | Dates received |
